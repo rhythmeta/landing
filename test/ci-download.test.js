@@ -1,6 +1,7 @@
 import assert from "node:assert/strict"
 import test from "node:test"
-import { onRequest } from "../functions/getmaimaid.js"
+import { onRequest as getMaimaid } from "../functions/getmaimaid.js"
+import { onRequest as getChunithmd } from "../functions/getchunithmd.js"
 
 const androidRoot = "https://assets.rhythmeta.org/android/ci/builds/100-1/"
 const ipa = "https://assets.rhythmeta.org/ios/ci/builds/200-1/maimaid.ipa"
@@ -12,8 +13,9 @@ const androidManifest = {
 }
 const iosManifest = { schemaVersion: 1, branch: "main", artifact: { url: ipa } }
 
-function request({ query = "", headers, method } = {}) {
-  return onRequest({ request: new Request(`https://rhythmeta.org/getmaimaid${query}`, { headers, method }) })
+function request({ query = "", headers, method, app = "maimaid" } = {}) {
+  const handler = app === "chunithmd" ? getChunithmd : getMaimaid
+  return handler({ request: new Request(`https://rhythmeta.org/get${app}${query}`, { headers, method }) })
 }
 
 test("redirects directly to the requested or detected build", async (t) => {
@@ -91,4 +93,36 @@ test("the same redirect URL follows the next manifest without redeploying", asyn
   const nextIpa = ipa.replace("/200-1/", "/201-1/")
   manifest = { ...iosManifest, artifact: { url: nextIpa } }
   assert.equal((await request({ query: "?platform=ios" })).headers.get("Location"), nextIpa)
+})
+
+test("chunithmd uses its own manifests and install packages", async (t) => {
+  const chunithmdApk = "https://assets.rhythmeta.org/android/chunithmd/ci/builds/300-1/chunithmd-x86_64.apk"
+  const chunithmdIpa = "https://assets.rhythmeta.org/ios/chunithmd/ci/builds/400-1/chunithmd.ipa"
+  let iosBuild = { ...iosManifest, artifact: { url: chunithmdIpa } }
+  t.mock.method(globalThis, "fetch", async (url) => {
+    if (url === "https://assets.rhythmeta.org/android/chunithmd/ci/main/latest.json") {
+      return Response.json({
+        ...androidManifest,
+        packageName: "org.rhythmeta.chunithmd",
+        artifacts: [{ abi: "x86_64", url: chunithmdApk }],
+      })
+    }
+    if (url === "https://assets.rhythmeta.org/ios/chunithmd/ci/main/latest.json") return Response.json(iosBuild)
+    throw new Error(`Unexpected upstream URL ${url}`)
+  })
+
+  const android = await request({ app: "chunithmd", headers: { "User-Agent": "Android; x86_64" } })
+  assert.equal(android.status, 302)
+  assert.equal(android.headers.get("Location"), chunithmdApk)
+
+  const appleDevice = { app: "chunithmd", headers: { "User-Agent": "Macintosh" } }
+  const ios = await request(appleDevice)
+  assert.equal(ios.status, 302)
+  assert.equal(ios.body, null)
+  assert.equal(ios.headers.get("Location"), chunithmdIpa)
+
+  iosBuild = iosManifest
+  const mismatched = await request(appleDevice)
+  assert.equal(mismatched.status, 503)
+  assert.equal(mismatched.headers.get("Location"), null)
 })

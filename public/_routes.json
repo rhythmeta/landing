@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "include": ["/getmaimaid", "/getmaimaid/"],
+  "include": ["/getmaimaid", "/getmaimaid/", "/getchunithmd", "/getchunithmd/"],
   "exclude": []
 }
