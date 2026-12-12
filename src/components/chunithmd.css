@@ -1,0 +1,330 @@
+/* Android · Miuix */
+.device.chuni {
+  aspect-ratio: 0.474;
+  border-radius: 12% / 5.7%;
+}
+.chuni .glass {
+  --status-height: 13cqw;
+  --toolbar-gap: 1cqw;
+  --screen-bg: #fff9f3;
+  --tint: #795300;
+  --surface: #faecdc;
+  --stat-bg: #56411812;
+  --control: #f2e6d8;
+  --text: #241c13;
+  --secondary: #52483b;
+  --new: #3e9bff;
+  --old: #ff9500;
+  border-width: 1.75cqw;
+  border-radius: 10.8cqw;
+}
+.chuni .status {
+  padding: 0 6.5cqw;
+  font-size: 3cqw;
+}
+.chuni .status strong {
+  font-weight: 400;
+}
+.chuni .status i {
+  left: 50%;
+  transform: translateX(-50%);
+  top: 4.6cqw;
+  width: 3.7cqw;
+  height: 3.7cqw;
+}
+.chuni .status i:after {
+  inset: 25%;
+  width: 50%;
+}
+.chuni .status small {
+  font-size: 1.5cqw;
+  align-self: flex-start;
+  margin-right: -1.5cqw;
+}
+.chuni .status svg {
+  width: 4.2cqw;
+  height: 4.2cqw;
+}
+.chuni .battery {
+  width: 5.5cqw;
+  height: 2.9cqw;
+  border-radius: 0.7cqw;
+  text-align: center;
+  color: white;
+  font-size: 2.2cqw;
+  background: linear-gradient(to right, #181613 80%, #bab4ae 80%);
+  font-weight: 400;
+}
+.chuni .screen {
+  padding-inline: 3.7cqw;
+}
+.chuni .toolbar {
+  height: 7cqw;
+  padding-inline: 2.2cqw;
+}
+.chuni .toolbar span {
+  padding: 0;
+  height: auto;
+  gap: 4.6cqw;
+  box-shadow: none;
+  background: none;
+}
+.chuni .toolbar svg {
+  width: 4.6cqw;
+  height: 4.6cqw;
+  stroke-width: 2.4;
+}
+.chuni .toolbar svg.lucide-layout-grid {
+  fill: currentColor;
+  stroke-width: 1.3;
+}
+.chuni .toolbar svg.lucide-list-filter {
+  color: var(--tint);
+}
+.chuni h3 {
+  margin: 3.4cqw 2.3cqw 4.2cqw;
+  font-weight: 550;
+  letter-spacing: 0;
+  font-size: 7.25cqw;
+}
+.chuni .finder {
+  background: var(--control);
+  height: 10.4cqw;
+  border-radius: 6cqw;
+  color: var(--secondary);
+  gap: 2cqw;
+  padding: 0 4cqw;
+  font-size: 3.8cqw;
+  margin-bottom: 3.7cqw;
+}
+.chuni .finder svg {
+  width: 4cqw;
+  height: 4cqw;
+  stroke-width: 1.7;
+}
+.chuni .finder input {
+  color: inherit;
+  padding: 0;
+}
+.chuni .finder input::placeholder {
+  color: inherit;
+  opacity: 1;
+}
+.chuni .finder:focus-within {
+  outline: 0.3cqw solid var(--tint);
+}
+.chuni .finder input:focus {
+  outline: none;
+}
+.chuni .songs {
+  background: none;
+  overflow: visible;
+  border-radius: 0;
+}
+.chuni .song {
+  padding: 0 3.2cqw 0 0;
+  height: 21cqw;
+  gap: 0;
+  border-radius: 4cqw;
+  margin-top: 3cqw;
+  background: var(--surface);
+}
+.chuni .song:after {
+  display: none;
+}
+.chuni .song:before {
+  background: #9a51bd;
+  height: 13cqw;
+  width: 1cqw;
+  margin-right: 2.4cqw;
+  flex: none;
+}
+.chuni .song .jacket {
+  border-radius: 2.6cqw;
+  margin-right: 3.2cqw;
+}
+.chuni .info strong {
+  font-weight: 600;
+  font-size: 3.5cqw;
+}
+.chuni .catalog .song {
+  height: 17.5cqw;
+  border-radius: 3.4cqw;
+  box-shadow: inset 0 0 0 0.2cqw #ecdadb;
+  margin-top: 1.8cqw;
+}
+.chuni .catalog .song:before {
+  height: 8.3cqw;
+  margin-right: 2.3cqw;
+}
+.chuni .catalog .song.special {
+  box-shadow: inset 0 0 0 0.2cqw #eae2d8;
+}
+.chuni .catalog .special:before {
+  background: linear-gradient(#71b254, #fac729, #e54666, #9246b1, #48a2ad);
+}
+.chuni .catalog .jacket {
+  width: 12cqw;
+  border-radius: 3cqw;
+}
+.catalog .info {
+  margin-right: 1.7cqw;
+}
+.chuni .catalog .info strong {
+  font-weight: 600;
+  font-size: 3.42cqw;
+  margin-bottom: 0.65cqw;
+}
+.catalog .score {
+  font-size: 2.9cqw;
+  font-weight: 500;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.version {
+  display: grid;
+  justify-items: end;
+  gap: 0.9cqw;
+}
+.version b {
+  padding: 0.5cqw 1.5cqw;
+  font-size: 2.15cqw;
+  color: #4d2906;
+  background: #efb768;
+  font-weight: 800;
+  border-radius: 1.05cqw;
+}
+.version div {
+  display: flex;
+  gap: 0.7cqw;
+}
+.version i {
+  width: 1.85cqw;
+  height: 1.85cqw;
+  border: 0.27cqw solid #dec5d3;
+  border-radius: 50%;
+}
+.version i:nth-child(2) {
+  border-color: #efc6b4;
+}
+.version i:nth-child(3) {
+  border-color: #f2deb8;
+}
+.version i:nth-child(4) {
+  border-color: #d7dcb5;
+}
+.special .version i {
+  background: conic-gradient(#d3d9b4, #e0c6de, #f6dfae, #d3d9b4);
+  border: 0;
+  box-shadow: inset 0 0 0 0.32cqw #ffffff33;
+  mask-image: radial-gradient(closest-side, transparent 62%, black 70%);
+}
+.chuni .dock {
+  width: 76%;
+  left: 12%;
+  bottom: 1.8cqw;
+  height: 14.7cqw;
+  border-width: 0.25cqw;
+  background: #ffeeda80;
+  box-shadow:
+    0 1.5cqw 6cqw #523a251f,
+    inset 0 0 1cqw #fffc;
+  backdrop-filter: blur(1.45cqw) saturate(1.4);
+}
+.chuni .dock div {
+  font-weight: 500;
+  font-size: 2.5cqw;
+  padding: 2.45cqw 0;
+}
+.chuni .dock svg {
+  width: 4.9cqw;
+  height: 4.9cqw;
+  margin-bottom: 1cqw;
+}
+.chuni .dock .lucide-house,
+.chuni .dock .lucide-settings {
+  fill: currentColor;
+  stroke-width: 1.7;
+}
+.chuni .dock .lucide-settings circle {
+  fill: var(--surface);
+}
+.chuni .active {
+  background: #53413224;
+}
+.chuni .rating strong {
+  font-size: 7.2cqw;
+}
+.chuni .stat:nth-last-child(2) {
+  background: #ff95001f;
+}
+.chuni .stat:last-child {
+  background: #3e9bff1f;
+}
+.chuni .segments {
+  margin: 4cqw auto;
+  width: 72%;
+  background: var(--control);
+  border-radius: 6cqw;
+  padding: 0.8cqw;
+  font-size: 3.5cqw;
+  font-weight: 500;
+}
+.chuni .segments button {
+  border-radius: 5cqw;
+  padding: 1.85cqw 0;
+}
+.chuni .segments button[aria-pressed="true"] {
+  background: #fffbf6;
+}
+.chuni .best-tabs {
+  width: 100%;
+  margin-bottom: 3cqw;
+}
+.chuni .spin {
+  width: 78%;
+  margin: 4cqw auto;
+  padding: 3cqw;
+}
+.chuni .section-title {
+  font-weight: 400;
+}
+@media (prefers-color-scheme: dark) {
+  .chuni .glass {
+    --screen-bg: #13100d;
+    --surface: #2d251e;
+    --stat-bg: #fff1;
+    --control: #392f25;
+    --text: #fff4e7;
+    --secondary: #d9cbb9;
+    --tint: #ffcc76;
+    --new: #72baff;
+    --old: #ffb558;
+  }
+  .chuni .battery {
+    background: linear-gradient(to right, #fff6ea 80%, #8d8175 80%);
+    color: #241c13;
+  }
+  .chuni .catalog .song {
+    box-shadow: inset 0 0 0 0.2cqw #514036;
+  }
+  .chuni .catalog .song.special {
+    box-shadow: inset 0 0 0 0.2cqw #484136;
+  }
+  .chuni .dock {
+    background: #30251c99;
+    box-shadow:
+      0 1.5cqw 6cqw #0004,
+      inset 0 0 1cqw #ffffff26;
+  }
+  .chuni .active,
+  .chuni .segments button[aria-pressed="true"] {
+    background: #ffe2bb24;
+    color: var(--tint);
+  }
+  .chuni .spin {
+    background: var(--tint);
+    color: #392607;
+  }
+}

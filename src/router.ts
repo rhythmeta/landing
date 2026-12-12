@@ -1,7 +1,6 @@
 import { createRouter, createWebHistory } from "vue-router"
 import HomeView from "./views/HomeView.vue"
-import MaimaidView from "./views/MaimaidView.vue"
-import ChunithmdView from "./views/ChunithmdView.vue"
+import ProductView from "./views/ProductView.vue"
 
 const router = createRouter({
   history: createWebHistory(),
@@ -13,18 +12,20 @@ const router = createRouter({
     },
     {
       path: "/maimaid",
-      component: MaimaidView,
+      component: ProductView,
+      props: { app: "maimaid" },
       meta: { title: "maimaid — Rhythmeta" },
     },
     {
       path: "/chunithmd",
-      component: ChunithmdView,
+      component: ProductView,
+      props: { app: "chunithmd" },
       meta: { title: "chunithmd — Rhythmeta" },
     },
   ],
   scrollBehavior(to, _from, savedPosition) {
     if (savedPosition) return savedPosition
-    if (to.hash) return { el: to.hash, behavior: "smooth" }
+    if (to.hash) return { el: to.hash, behavior: "auto" }
     return { top: 0 }
   },
 })
